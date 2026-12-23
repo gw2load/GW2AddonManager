@@ -1,6 +1,6 @@
 [versions]
 caffeine = "3.3.1"
-compose = "1.12.2"
+compose = "1.13.0"
 decompose = "3.6.2"
 essenty = "2.7.1"
 filekit-compose = "0.8.8"
@@ -65,6 +65,7 @@ assertj-core = { module = "org.assertj:assertj-core", version = "3.27.7" }
 # https://github.com/JetBrains/compose-multiplatform
 compose-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "compose" }
 compose-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "compose" }
+compose-material = { module = "org.jetbrains.compose.material:material", version.ref = "compose" }
 compose-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "compose" }
 compose-ui-test = { module = "org.jetbrains.compose.ui:ui-test", version.ref = "compose" }
 
