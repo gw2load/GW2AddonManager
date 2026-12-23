@@ -91,7 +91,7 @@ jvmLauncher {
 
 kotlin {
     jvmToolchain {
-        languageVersion = JavaLanguageVersion.of(26)
+        languageVersion = JavaLanguageVersion.of(27)
     }
 
     jvm()
