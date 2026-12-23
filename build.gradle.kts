@@ -74,6 +74,10 @@ jvmLauncher {
             jvmArgs.add("--enable-native-access=ALL-UNNAMED")
             jvmArgs.add("-Dmanager.dir=${path(".")}")
 
+            jvmArgs.add("-XX:+UseSerialGC")
+            jvmArgs.add("-Xms32m")
+            jvmArgs.add("-Xmx128m")
+
             classpath.add(provider { "./app.jar" })
             classpath.addAll(provider {
                 val runtimeClasspath = project.configurations.getByName("jvmRuntimeClasspath")
@@ -208,6 +212,10 @@ tasks {
 
         jvmArgs("--enable-native-access=ALL-UNNAMED")
         jvmArgs("-Dmanager.dir=${project.layout.buildDirectory.dir("tmp/run").get().asFile.absolutePath}")
+
+        jvmArgs("-XX:+UseSerialGC")
+        jvmArgs("-Xms32m")
+        jvmArgs("-Xmx128m")
 
         mainClass =  "com.gw2tb.manager.MainKt"
     }
