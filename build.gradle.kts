@@ -99,9 +99,9 @@ kotlin {
     sourceSets {
         commonMain {
             dependencies {
-                implementation(compose.desktop.currentOs)
                 implementation(buildDeps.compose.components.resources)
                 implementation(buildDeps.compose.foundation)
+                implementation(buildDeps.compose.material)
                 implementation(buildDeps.compose.material.iconsExtended)
                 implementation(buildDeps.compose.constraintlayout)
                 implementation(buildDeps.compose.ui)
