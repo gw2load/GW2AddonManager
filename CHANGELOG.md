@@ -11,7 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - The "Play" button now once again launches the game correctly. (#305)
 - Fixed a bug that could cause the UI to freeze when uninstalling add-ons. (#306)
-- Cached Add-on listings are no longer discarded when fetching fails.
+- Cached add-on listings are no longer discarded when fetching fails.
+- Prevented add-on zip entries from slipping out of destination directory.
 
 ## [0.3.0] - 2026-09-21
 
