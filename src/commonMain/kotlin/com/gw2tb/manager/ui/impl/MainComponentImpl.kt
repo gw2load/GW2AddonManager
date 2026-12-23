@@ -87,7 +87,7 @@ class MainComponentImpl(
     override val canPlay: StateFlow<Boolean> =
         notificationService.notifications
             .combine(jobs) { a, b -> a to b }
-            .map { (notifications, jobs) -> notifications.none { it.urgency == Urgency.Critical } && jobs.isEmpty() }
+            .map { [notifications, jobs] -> notifications.none { it.urgency == Urgency.Critical } && jobs.isEmpty() }
             .stateIn(coroutineScope, started = SharingStarted.Eagerly, initialValue = false)
 
     private val navigation = StackNavigation<Config>()

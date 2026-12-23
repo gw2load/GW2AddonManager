@@ -90,7 +90,7 @@ class ConfirmComponentImpl(
     override fun getInstalledAddOn(ref: LocalAddOnReference): StateFlow<InstalledAddOn?> {
         return addOnService.localAddOns
             .combine(addOnService.addOnListings) { a, b -> a to b }
-            .map { (localAddOns, listings) ->
+            .map { [localAddOns, listings] ->
                 val localAddOn = localAddOns.firstOrNull { localAddOn -> localAddOn.ref == ref } ?: return@map null
 
                 InstalledAddOn(

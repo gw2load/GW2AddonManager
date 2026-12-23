@@ -308,7 +308,7 @@ private fun MainScreenWrapper(component: MainComponent) {
                 modifier = Modifier
                     .fillMaxWidth()
             ) {
-                val (progress, button, checkbox) = createRefs()
+                val [progress, button, checkbox] = createRefs()
                 val jobs by remember { component.jobs }.collectAsState()
 
                 if (jobs.isEmpty()) {

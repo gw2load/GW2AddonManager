@@ -74,7 +74,7 @@ class ManageComponentImpl(
 
     override val installedAddOns: StateFlow<List<InstalledAddOn>> =
         addOnService.installedAddOns
-            .map { installedAddOns -> installedAddOns.filter { (localAddOn, _) -> localAddOn.kind in EXPOSED_ADDON_KINDS } }
+            .map { installedAddOns -> installedAddOns.filter { (localAddOn) -> localAddOn.kind in EXPOSED_ADDON_KINDS } }
             .stateIn(coroutineScope, started = SharingStarted.Eagerly, initialValue = emptyList())
 
     override val jobs: StateFlow<List<Job>> =
