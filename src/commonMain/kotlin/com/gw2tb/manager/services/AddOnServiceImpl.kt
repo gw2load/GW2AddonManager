@@ -371,7 +371,11 @@ private class AddOnServiceImpl(
                     }
                 }
             } catch (e: Throwable) {
-                e.printStackTrace()
+                log.atError()
+                    .addKeyValue("addOnId", listing.id)
+                    .setCause(e)
+                    .log("Failed to download or extract add-on")
+                throw e
             } finally {
                 Files.deleteIfExists(downloadTargetPath)
             }
