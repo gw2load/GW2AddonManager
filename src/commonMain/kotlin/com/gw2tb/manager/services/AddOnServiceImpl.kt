@@ -331,12 +331,24 @@ private class AddOnServiceImpl(
                                 null
                             }
 
+                            val destinationRoot = targetPath.parent.normalize()
+                            val stripPrefix = topLevelDirectory != null
+
                             entries.forEach { entry ->
                                 if (entry == topLevelDirectory) return@forEach
 
-                                val entryPath = targetPath.parent.resolve(Path.of(entry.name).let {
-                                    if (topLevelDirectory != null) it.subpath(1, it.nameCount) else it
-                                })
+                                val rawPath = Path.of(entry.name)
+                                val relativePath = if (stripPrefix) {
+                                    if (rawPath.nameCount <= 1) return@forEach
+                                    rawPath.subpath(1, rawPath.nameCount)
+                                } else {
+                                    rawPath
+                                }
+
+                                val entryPath = destinationRoot.resolve(relativePath).normalize()
+                                if (!entryPath.startsWith(destinationRoot)) {
+                                    throw SecurityException("Zip file contains entry with invalid path: $relativePath")
+                                }
 
                                 if (entry.isDirectory) {
                                     /* Make sure to create empty directories here (just in case that's required for the add-on). */
