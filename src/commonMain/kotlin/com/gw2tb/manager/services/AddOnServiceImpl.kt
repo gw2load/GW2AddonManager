@@ -299,7 +299,7 @@ private class AddOnServiceImpl(
             Files.createDirectories(downloadTargetPath.parent)
 
             try {
-                FileChannel.open(downloadTargetPath, StandardOpenOption.CREATE, StandardOpenOption.WRITE).use { outputChannel ->
+                FileChannel.open(downloadTargetPath, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING).use { outputChannel ->
                     addOnRepository.download(listing.download).use { inputChannel ->
                         outputChannel.transferFrom(inputChannel, 0, Long.MAX_VALUE)
                     }
