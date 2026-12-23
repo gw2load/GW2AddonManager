@@ -22,9 +22,6 @@ import com.gw2tb.manager.discoverer.gamedir.SteamGw2Discoverer
 import com.gw2tb.manager.model.LocalConfiguration
 import com.gw2tb.manager.services.ConfigurationService
 import com.gw2tb.manager.ui.screens.setup.SetupComponent
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.*
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
