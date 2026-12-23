@@ -130,7 +130,7 @@ private class AddOnServiceImpl(
         .mapNotNull { it?.selectedGameDirectory }
         .combine(addOnDiscoverers) { a, b -> a to b }
         .distinctUntilChanged()
-        .flatMapLatest { (gameDirectory, discoverers) ->
+        .flatMapLatest { [gameDirectory, discoverers] ->
             gameDirectory
                 .watchDirectory(modifiers = arrayOf(ExtendedWatchEventModifier.FILE_TREE))
                 /*
@@ -145,7 +145,7 @@ private class AddOnServiceImpl(
                         }
 
                         for (discoverer in discoverers) {
-                            val (localAddOns, duration) = measureTimedValue { with(discoverer) { discoveryContext.getAddOns(gameDirectory) } }
+                            val [localAddOns, duration] = measureTimedValue { with(discoverer) { discoveryContext.getAddOns(gameDirectory) } }
                             log.info("Found {} local add-ons using {} in {}", localAddOns.size, discoverer::class.simpleName, duration)
 
                             putAll(localAddOns.map { it.path to it })
@@ -185,7 +185,7 @@ private class AddOnServiceImpl(
                         val listing = addOnListings.find { it isMatching localAddOn }
                         InstalledAddOn(localAddOn, listing)
                     }
-                    .sortedBy { (localAddOn, addOnListing) -> addOnListing?.addOnName ?: localAddOn.name }
+                    .sortedBy { (localAddOn, listing) -> listing?.addOnName ?: localAddOn.name }
             }
             .stateIn(coroutineScope, started = SharingStarted.Eagerly, initialValue = emptyList())
 

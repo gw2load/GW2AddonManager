@@ -52,7 +52,7 @@ class InspectionServiceImpl(
     override val inspections: Flow<Map<Inspector<*>, Iterable<Inspection>>> =
         addOnService.addOnListings
             .combine(addOnService.localAddOns) { a, b -> a to b }
-            .combine(addOnService.allLocalAddOns) { (addOnListings, localAddOns), allLocalAddOns -> inspect(addOnListings, allLocalAddOns, localAddOns) }
+            .combine(addOnService.allLocalAddOns) { [addOnListings, localAddOns], allLocalAddOns -> inspect(addOnListings, allLocalAddOns, localAddOns) }
             .shareIn(coroutineScope, SharingStarted.Lazily, replay = 1)
 
     private fun inspect(

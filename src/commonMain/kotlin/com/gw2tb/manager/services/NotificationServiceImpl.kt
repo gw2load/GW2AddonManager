@@ -51,7 +51,7 @@ class NotificationServiceImpl(
                     add(NotificationException(exception))
                 }
 
-                for ((inspector, inspections) in inspections) {
+                for ([inspector, inspections] in inspections) {
                     when (inspector) {
                         InspectionAddOnUpdateAvailable -> {
                             val updates = inspections.map { (it as InspectionAddOnUpdateAvailable).update }
