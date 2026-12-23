@@ -21,6 +21,9 @@ import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.input.InputTransformation
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.ContentAlpha
 import androidx.compose.material.Divider
 import androidx.compose.material.LocalTextStyle
@@ -61,16 +64,19 @@ fun GameDirectoryPicker(
 
         val baseColor = lerp(ManagerColors.Primary, Color.Black, 0.4F)
 
+        val textFieldState = rememberTextFieldState(
+            initialText = selectedGameDirectory?.toString().orEmpty()
+        )
+
         BasicTextField(
-            value = selectedGameDirectory?.toString() ?: "",
-            onValueChange = {},
+            state = textFieldState,
             readOnly = true,
             textStyle = LocalTextStyle.current.copy(
                 color = Color.Black.copy(alpha = ContentAlpha.disabled)
             ),
-            singleLine = true,
+            lineLimits = TextFieldLineLimits.SingleLine,
             interactionSource = interactionSource,
-            decorationBox = { innerTextField ->
+            decorator = { innerTextField ->
                 Column(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
