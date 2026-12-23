@@ -616,13 +616,18 @@ private class AddOnServiceImpl(
         return execute(plan)
     }
 
-    @Suppress("UNCHECKED_CAST")
     override suspend fun refresh() {
         addOnRepository.invalidateCache()
 
-        val result = addOnRepository.getAddOnListings()
-        _addOnListingManifestException.emit((result as? FetchResultWithException)?.cause)
-        _addOnListings.emit((result as? FetchResultWithValue<List<AddOnListing>>)?.value ?: emptyList())
+        when (val result = addOnRepository.getAddOnListings()) {
+            is FetchResultWithValue<*> -> {
+                _addOnListingManifestException.emit(null)
+                _addOnListings.emit(result.value)
+            }
+            is FetchResultWithException -> {
+                _addOnListingManifestException.emit(result.cause)
+            }
+        }
     }
 
     private enum class DownloadType { Archive, Dll }
